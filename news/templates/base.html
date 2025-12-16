@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzbek News</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{% static 'rasm.jpg' %}" type="image/jpeg">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f4f8; /* Ochiq fon */
+        }
+
+        /* Navbar ranglari va hover effekti */
+        .navbar {
+            background-color: #0d3b66 !important; /* To‘q ko‘k */
+        }
+        .navbar .nav-link, .navbar .navbar-brand {
+            color: #ffffff !important; /* Oq rang */
+        }
+        .navbar .nav-link:hover {
+            color: #ffd166 !important; /* Sarg‘ish hover */
+        }
+
+        /* Rasm va video uchun responsive va fade-in animatsiya */
+        .news-media {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        .news-video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .news-video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'rasm.jpg' %}" alt="Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+            Uzbek News
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                {% for cat in categories %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'category' cat.id %}">{{ cat.name }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <form class="d-flex" method="GET" action="{% url 'search' %}">
+                <input class="form-control me-2" type="search" name="q" placeholder="Qidiruv...">
+                <button class="btn btn-outline-light">Qidir</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

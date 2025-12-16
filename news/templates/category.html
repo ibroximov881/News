@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Kategoriya: {{ category.name }}</h2>
+
+<div class="row">
+    {% for news in news_list %}
+    <div class="col-md-6 mb-4">
+        <a href="{% url 'detail' news.slug %}">
+            {% if news.image %}
+                <img src="{{ news.image.url }}" class="news-media mb-2">
+            {% elif news.video %}
+                <video class="news-media mb-2" controls>
+                    <source src="{{ news.video.url }}">
+                </video>
+            {% endif %}
+            <h5>{{ news.title }}</h5>
+        </a>
+        <small class="text-muted">{{ news.created_at|date:"d M Y H:i" }} | {{ news.views }} ko‘rilish</small>
+    </div>
+    {% empty %}
+        <p>Bu kategoriyada yangiliklar mavjud emas.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

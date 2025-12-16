@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Top News / Trending -->
+<h3 class="mb-3 text-dark">🔥 Trend yangiliklar</h3>
+<div class="row mb-4">
+    {% for news in trending_news %}
+    <div class="col-md-4 mb-3">
+        <a href="{% url 'detail' news.slug %}" class="text-decoration-none">
+            {% if news.image %}
+                <img src="{{ news.image.url }}" class="news-media mb-2 img-fluid rounded" style="aspect-ratio:16/9;">
+            {% elif news.video %}
+                <div class="news-video-wrapper mb-2">
+                    <video controls>
+                        <source src="{{ news.video.url }}">
+                    </video>
+                </div>
+            {% endif %}
+            <h6 class="text-dark fw-semibold">{{ news.title }}</h6>
+        </a>
+    </div>
+    {% empty %}
+    <p>Hozircha trend yangiliklar yo‘q.</p>
+    {% endfor %}
+</div>
+
+<!-- Last 24 Hours -->
+<h3 class="mb-3 text-dark">🕒 Oxirgi 24 soat yangiliklari</h3>
+<div class="row mb-4">
+    {% for news in last_24_hours %}
+    <div class="col-md-4 mb-3">
+        <a href="{% url 'detail' news.slug %}" class="text-decoration-none">
+            {% if news.image %}
+                <img src="{{ news.image.url }}" class="news-media mb-2 img-fluid rounded" style="aspect-ratio:16/9;">
+            {% elif news.video %}
+                <div class="news-video-wrapper mb-2">
+                    <video controls>
+                        <source src="{{ news.video.url }}">
+                    </video>
+                </div>
+            {% endif %}
+            <h6 class="text-dark fw-semibold">{{ news.title }}</h6>
+        </a>
+    </div>
+    {% empty %}
+    <p>Oxirgi 24 soat ichida yangiliklar yo‘q.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
